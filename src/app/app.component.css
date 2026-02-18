@@ -1,0 +1,19 @@
+.form-switcher {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin: 32px 0 24px 0;
+}
+.switch-btn {
+  background: #e3e3e3;
+  border: none;
+  padding: 10px 24px;
+  border-radius: 5px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+.switch-btn.active, .switch-btn:focus {
+  background: #1976d2;
+  color: #fff;
+}

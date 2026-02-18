@@ -1,0 +1,27 @@
+<div class="card">
+  <form [formGroup] ="form" (ngSubmit) ="onSubmit()">
+    <input class="input" placeholder="Username" formControlName="username" />
+    <div *ngIf="isInvalid('username')">
+      <small class="error">Username: 4-12 chars (letters/numbers/_)</small>
+    </div>
+    <input class="input" type="email" placeholder="Email" formControlName="email" />
+    <div *ngIf="isInvalid('email')">
+      <small class="error">Enter a valid email</small>
+    </div>
+    <input class="input" type="password" placeholder="Password" formControlName="password" />
+    <div *ngIf="isInvalid('password')">
+      <small class="error">Password: 8+ with upper, lower, number</small>
+    </div>
+    <select class="input" formControlName="role">
+      <option value="" disabled selected>Select role</option>
+      <option *ngFor="let r of roles" [value]="r.value">{{ r.label }}</option>
+    </select>
+    <button class="btn" type="submit" [disabled]="form.invalid">Submit</button>
+  </form>
+
+  <!-- Output Section -->
+  <div *ngIf="form.valid && form.touched" class="output">
+    <h3>Form Output</h3>
+    <pre>{{ form.value | json }}</pre>
+  </div>
+</div>

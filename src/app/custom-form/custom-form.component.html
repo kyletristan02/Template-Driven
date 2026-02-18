@@ -1,0 +1,35 @@
+<div class="grad-card">
+  <form [formGroup]="gradForm" (ngSubmit)="onSubmit()">
+    <h2>Graduation Picture Form</h2>
+    <input class="grad-input" placeholder="Full Name" formControlName="fullName" />
+    <div *ngIf="isInvalid('fullName')" class="grad-error">Full Name is required.</div>
+
+    <input class="grad-input" type="email" placeholder="Email" formControlName="email" />
+    <div *ngIf="isInvalid('email')" class="grad-error">Valid email required.</div>
+
+    <input class="grad-input" type="tel" placeholder="Contact Number" formControlName="contact" />
+    <div *ngIf="isInvalid('contact')" class="grad-error">Contact: 11 digits required.</div>
+
+    <select class="grad-input" formControlName="course">
+      <option value="" disabled selected>Select Course</option>
+      <option *ngFor="let c of courses" [value]="c">{{ c }}</option>
+    </select>
+    <div *ngIf="isInvalid('course')" class="grad-error">Course is required.</div>
+
+    <input class="grad-input" type="file" (change)="onFileChange($event)" accept="image/*" />
+    <div *ngIf="fileError" class="grad-error">{{ fileError }}</div>
+
+    <textarea class="grad-input" formControlName="message" rows="3" placeholder="Message to Yearbook (optional)"></textarea>
+
+    <button class="grad-btn" type="submit" [disabled]="gradForm.invalid">Submit</button>
+  </form>
+
+  <div *ngIf="submitted" class="grad-output">
+    <h3>Submission Details</h3>
+    <pre>{{ gradForm.value | json }}</pre>
+    <div *ngIf="imagePreview">
+      <h4>Picture Preview:</h4>
+      <img [src]="imagePreview" alt="Graduation Picture" class="grad-img-preview" />
+    </div>
+  </div>
+</div>
